@@ -1,0 +1,1949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MonsterCode - Unleash The Beast 🟢⚡</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #4facfe 75%, #00f2fe 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            color: #fff;
+            overflow: hidden;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Monster Energy Branding */
+        #brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-right: 20px;
+            padding: 8px 16px;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 12px;
+            border: 2px solid #00ff00;
+            box-shadow: 0 0 20px rgba(0, 255, 0, 0.3);
+            position: relative;
+        }
+
+        .monster-logo {
+            display: flex;
+            align-items: center;
+            gap: 2px;
+            font-size: 24px;
+            font-weight: 900;
+        }
+
+        .monster-m {
+            color: #00ff00;
+            text-shadow: 0 0 10px #00ff00, 0 0 20px #00ff00;
+            font-family: Impact, sans-serif;
+            letter-spacing: -2px;
+        }
+
+        .monster-claw {
+            color: #00ff00;
+            font-weight: 900;
+            text-shadow: 0 0 10px #00ff00;
+            transform: skewX(-10deg);
+            letter-spacing: -4px;
+        }
+
+        .logo-text {
+            color: #00ff00;
+            font-size: 18px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-shadow: 0 0 10px #00ff00, 0 2px 4px rgba(0, 0, 0, 0.5);
+            font-family: Impact, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            line-height: 1;
+        }
+
+        .tagline {
+            color: rgba(0, 255, 0, 0.8);
+            font-size: 8px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-top: 2px;
+        }
+
+        .monster-btn {
+            background: linear-gradient(135deg, #00ff00 0%, #00cc00 100%) !important;
+            color: #000 !important;
+            font-weight: 900 !important;
+            text-shadow: none !important;
+            border-color: #00ff00 !important;
+            box-shadow: 0 0 15px rgba(0, 255, 0, 0.5) !important;
+        }
+
+        .monster-btn:hover {
+            background: linear-gradient(135deg, #00cc00 0%, #00ff00 100%) !important;
+            box-shadow: 0 0 25px rgba(0, 255, 0, 0.8) !important;
+        }
+
+        #toolbar {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 12px 20px;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 10px 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        #filename {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 14px;
+            margin-left: auto;
+            font-style: italic;
+            font-weight: 500;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        #current-lang {
+            margin-left: 10px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-weight: 700;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        #editor-container {
+            width: 100%;
+            height: calc(100vh - 300px);
+            position: relative;
+        }
+
+        #editor-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        #console-container {
+            height: 250px;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(15px);
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 -4px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        #console-header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 10px 15px;
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.95);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+        }
+
+        #console-output {
+            flex: 1;
+            overflow-y: auto;
+            padding: 12px;
+            font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', 'Monaco', monospace;
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.9);
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        #console-output::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        #console-output::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+
+        #console-output::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+        }
+
+        #console-output::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        .output-line {
+            margin: 3px 0;
+            padding: 4px 8px;
+            border-radius: 6px;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .output-error {
+            color: #ff6b9d;
+            background: rgba(255, 107, 157, 0.1);
+            border-left: 3px solid #ff6b9d;
+        }
+
+        .output-info {
+            color: #4facfe;
+            background: rgba(79, 172, 254, 0.1);
+            border-left: 3px solid #4facfe;
+        }
+
+        .output-warn {
+            color: #feca57;
+            background: rgba(254, 202, 87, 0.1);
+            border-left: 3px solid #feca57;
+        }
+
+        #input-container {
+            display: flex;
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+        }
+
+        #console-input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: rgba(255, 255, 255, 0.95);
+            padding: 12px;
+            font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+            font-size: 13px;
+            outline: none;
+        }
+
+        #console-input::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .btn-small {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(5px);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-small:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-clear {
+            background: rgba(255, 107, 157, 0.2);
+            border-color: rgba(255, 107, 157, 0.4);
+        }
+
+        .btn-clear:hover {
+            background: rgba(255, 107, 157, 0.3);
+        }
+
+        .btn-small.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        #language-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        #language-modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(30px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 24px;
+            width: 550px;
+            max-height: 650px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            animation: modalSlideIn 0.4s ease;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .modal-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 24px 24px 0 0;
+        }
+
+        .modal-header h2 {
+            margin: 0;
+            font-size: 20px;
+            color: white;
+            font-weight: 700;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .close-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 0;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .close-btn:hover {
+            background: rgba(255, 107, 157, 0.3);
+            border-color: rgba(255, 107, 157, 0.5);
+            transform: rotate(90deg);
+        }
+
+        .modal-search {
+            padding: 20px 24px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        #language-search {
+            width: 100%;
+            padding: 14px 18px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            border-radius: 12px;
+            font-size: 14px;
+            outline: none;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        #language-search::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        #language-search:focus {
+            border-color: rgba(102, 126, 234, 0.8);
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 0 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .modal-body {
+            overflow-y: auto;
+            max-height: 450px;
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-body::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .modal-body::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .modal-body::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+        }
+
+        .language-item {
+            padding: 14px 24px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            transition: all 0.3s ease;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            position: relative;
+        }
+
+        .language-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 4px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transform: scaleY(0);
+            transition: transform 0.3s ease;
+        }
+
+        .language-item:hover::before {
+            transform: scaleY(1);
+        }
+
+        .language-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .language-item.active {
+            background: linear-gradient(90deg, rgba(102, 126, 234, 0.3) 0%, rgba(118, 75, 162, 0.2) 100%);
+            border-left: 4px solid #667eea;
+        }
+
+        .language-icon {
+            font-size: 24px;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+        }
+
+        .language-info {
+            flex: 1;
+        }
+
+        .language-name {
+            color: white;
+            font-size: 15px;
+            font-weight: 600;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .language-ext {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 12px;
+            margin-top: 2px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .no-results {
+            padding: 40px;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .status {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 24px;
+            font-size: 13px;
+            border-radius: 16px;
+            opacity: 0;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 32px rgba(102, 126, 234, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+            font-weight: 600;
+        }
+
+        .status.show {
+            opacity: 1;
+            animation: statusPop 0.5s ease;
+        }
+
+        @keyframes statusPop {
+            0% { transform: translateY(20px) scale(0.8); }
+            50% { transform: translateY(-10px) scale(1.05); }
+            100% { transform: translateY(0) scale(1); }
+        }
+
+        #file-input {
+            display: none;
+        }
+
+        /* Settings Modal Styles */
+        #settings-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(8px);
+            z-index: 1001;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        #settings-modal.show {
+            display: flex;
+        }
+
+        .settings-body {
+            padding: 24px;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .settings-body::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .settings-body::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .settings-body::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+        }
+
+        .settings-section {
+            margin-bottom: 24px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .settings-section:last-child {
+            border-bottom: none;
+        }
+
+        .settings-section h3 {
+            margin: 0 0 16px 0;
+            font-size: 16px;
+            color: white;
+            font-weight: 600;
+        }
+
+        .setting-item {
+            margin-bottom: 16px;
+        }
+
+        .setting-item label {
+            display: block;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 14px;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .setting-item select,
+        .setting-item input[type="range"] {
+            width: 100%;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            color: white;
+            font-size: 14px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .setting-item select {
+            cursor: pointer;
+        }
+
+        .setting-item select:focus {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(102, 126, 234, 0.8);
+            box-shadow: 0 0 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .setting-item select option {
+            background: #2d2d30;
+            color: white;
+        }
+
+        .setting-item input[type="range"] {
+            -webkit-appearance: none;
+            height: 6px;
+            padding: 0;
+        }
+
+        .setting-item input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 18px;
+            height: 18px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(102, 126, 234, 0.4);
+        }
+
+        .setting-item input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.6);
+        }
+
+        .setting-item.checkbox {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .setting-item.checkbox input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: #667eea;
+        }
+
+        .setting-item.checkbox label {
+            margin: 0;
+            cursor: pointer;
+        }
+
+        /* Background themes */
+        body.bg-dark {
+            background: #1a1a1a !important;
+            animation: none !important;
+        }
+
+        body.bg-monster {
+            background: linear-gradient(135deg, #000000 0%, #00ff00 25%, #000000 50%, #00ff00 75%, #000000 100%) !important;
+            background-size: 400% 400% !important;
+            animation: gradientShift 15s ease infinite !important;
+        }
+
+        body.bg-monster #toolbar {
+            border-bottom-color: #00ff00 !important;
+            box-shadow: 0 4px 30px rgba(0, 255, 0, 0.2) !important;
+        }
+
+        body.bg-monster .btn {
+            border-color: rgba(0, 255, 0, 0.3) !important;
+        }
+
+        body.bg-monster .btn:hover {
+            border-color: rgba(0, 255, 0, 0.6) !important;
+            box-shadow: 0 8px 20px rgba(0, 255, 0, 0.3) !important;
+        }
+
+        body.bg-monster #current-lang {
+            background: linear-gradient(135deg, #00ff00 0%, #00cc00 100%) !important;
+            color: #000 !important;
+            box-shadow: 0 4px 15px rgba(0, 255, 0, 0.4) !important;
+        }
+
+        body.bg-monster .status {
+            background: linear-gradient(135deg, #00ff00 0%, #00cc00 100%) !important;
+            color: #000 !important;
+            box-shadow: 0 8px 32px rgba(0, 255, 0, 0.5) !important;
+        }
+
+        body.bg-ocean {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #4facfe 50%, #00f2fe 75%, #43e97b 100%) !important;
+            background-size: 400% 400% !important;
+            animation: gradientShift 15s ease infinite !important;
+        }
+
+        body.bg-sunset {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 25%, #feca57 50%, #ff9a56 75%, #ee5a6f 100%) !important;
+            background-size: 400% 400% !important;
+            animation: gradientShift 15s ease infinite !important;
+        }
+
+        body.bg-forest {
+            background: linear-gradient(135deg, #134e5e 0%, #71b280 25%, #134e5e 50%, #71b280 75%, #134e5e 100%) !important;
+            background-size: 400% 400% !important;
+            animation: gradientShift 15s ease infinite !important;
+        }
+
+        body.bg-cyberpunk {
+            background: linear-gradient(135deg, #f441a5 0%, #03a9f4 25%, #f441a5 50%, #03a9f4 75%, #f441a5 100%) !important;
+            background-size: 400% 400% !important;
+            animation: gradientShift 15s ease infinite !important;
+        }
+
+        body.bg-matrix {
+            background: linear-gradient(135deg, #0f0f0f 0%, #00ff00 25%, #0f0f0f 50%, #00ff00 75%, #0f0f0f 100%) !important;
+            background-size: 400% 400% !important;
+            animation: gradientShift 15s ease infinite !important;
+        }
+    </style>
+</head>
+<body>
+    <div id="toolbar">
+        <div id="brand-logo">
+            <span class="monster-logo">
+                <span class="monster-m">M</span>
+                <span class="monster-claw">|||</span>
+            </span>
+            <span class="logo-text">
+                MonsterCode
+                <span class="tagline">UNLEASH THE BEAST</span>
+            </span>
+        </div>
+        <button class="btn" onclick="openFile()">📂 Open</button>
+        <button class="btn" onclick="saveFile()">💾 Save</button>
+        <button class="btn btn-secondary" onclick="clearEditor()">🗑️ Clear</button>
+        <button class="btn btn-secondary" onclick="newFile()">📄 New</button>
+        <button class="btn monster-btn" onclick="openLanguageModal()">🔄 Language</button>
+        <button class="btn btn-secondary" onclick="openSettings()">⚙️ Settings</button>
+        <span id="filename">Untitled.lua</span>
+        <span id="current-lang">Lua</span>
+    </div>
+    
+    <div id="editor-container"></div>
+    
+    <div id="console-container">
+        <div id="console-header">
+            <span id="console-title">📋 Console Output</span>
+            <button class="btn-small btn-clear" onclick="clearConsole()">Clear</button>
+            <button class="btn-small" id="run-btn" onclick="runCode()">▶ Run Code (F5)</button>
+            <button class="btn-small" id="preview-btn" onclick="previewHTML()" style="display: none;">👁️ Preview HTML</button>
+        </div>
+        <div id="console-output">
+            <div class="output-line output-info">Ready. Type commands or run your Lua code.</div>
+        </div>
+        <div id="input-container">
+            <input 
+                type="text" 
+                id="console-input" 
+                placeholder="Type Lua command and press Enter (e.g., print('Hello'))" 
+                onkeypress="handleConsoleInput(event)"
+            >
+        </div>
+    </div>
+    
+    
+    <!-- Settings Modal -->
+    <div id="settings-modal" onclick="closeSettingsOnBackdrop(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h2>⚙️ Settings</h2>
+                <button class="close-btn" onclick="closeSettings()">&times;</button>
+            </div>
+            <div class="settings-body">
+                <!-- Theme Settings -->
+                <div class="settings-section">
+                    <h3>🎨 Editor Theme</h3>
+                    <div class="setting-item">
+                        <select id="editor-theme" onchange="changeEditorTheme(this.value)">
+                            <option value="vs-dark">VS Dark (Default)</option>
+                            <option value="vs">VS Light</option>
+                            <option value="hc-black">High Contrast</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Background Theme -->
+                <div class="settings-section">
+                    <h3>🌈 Background Theme</h3>
+                    <div class="setting-item">
+                        <select id="bg-theme" onchange="changeBackgroundTheme(this.value)">
+                            <option value="gradient">Futuristic Gradient</option>
+                            <option value="monster">Monster Energy 🟢⚡</option>
+                            <option value="dark">Dark</option>
+                            <option value="ocean">Ocean</option>
+                            <option value="sunset">Sunset</option>
+                            <option value="forest">Forest</option>
+                            <option value="cyberpunk">Cyberpunk</option>
+                            <option value="matrix">Matrix</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Font Settings -->
+                <div class="settings-section">
+                    <h3>🔤 Font Settings</h3>
+                    <div class="setting-item">
+                        <label>Font Size: <span id="font-size-value">14</span>px</label>
+                        <input type="range" id="font-size" min="10" max="24" value="14" oninput="changeFontSize(this.value)">
+                    </div>
+                    <div class="setting-item">
+                        <label>Font Family:</label>
+                        <select id="font-family" onchange="changeFontFamily(this.value)">
+                            <option value="'JetBrains Mono', 'Fira Code', monospace">JetBrains Mono</option>
+                            <option value="'Fira Code', monospace">Fira Code</option>
+                            <option value="'Consolas', 'Monaco', monospace">Consolas</option>
+                            <option value="'Courier New', monospace">Courier New</option>
+                            <option value="'Source Code Pro', monospace">Source Code Pro</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Editor Features -->
+                <div class="settings-section">
+                    <h3>✨ Editor Features</h3>
+                    <div class="setting-item checkbox">
+                        <input type="checkbox" id="minimap" checked onchange="toggleMinimap(this.checked)">
+                        <label for="minimap">Show Minimap</label>
+                    </div>
+                    <div class="setting-item checkbox">
+                        <input type="checkbox" id="line-numbers" checked onchange="toggleLineNumbers(this.checked)">
+                        <label for="line-numbers">Show Line Numbers</label>
+                    </div>
+                    <div class="setting-item checkbox">
+                        <input type="checkbox" id="word-wrap" onchange="toggleWordWrap(this.checked)">
+                        <label for="word-wrap">Word Wrap</label>
+                    </div>
+                    <div class="setting-item checkbox">
+                        <input type="checkbox" id="auto-save" checked onchange="toggleAutoSave(this.checked)">
+                        <label for="auto-save">Auto Save (2s)</label>
+                    </div>
+                </div>
+
+                <!-- Reset Button -->
+                <div class="settings-section">
+                    <button class="btn" onclick="resetSettings()" style="width: 100%;">🔄 Reset to Defaults</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Language Switcher Modal -->
+    <div id="language-modal" onclick="closeModalOnBackdrop(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h2>Select Language</h2>
+                <button class="close-btn" onclick="closeLanguageModal()">&times;</button>
+            </div>
+            <div class="modal-search">
+                <input 
+                    type="text" 
+                    id="language-search" 
+                    placeholder="Search languages..." 
+                    onkeyup="filterLanguages()"
+                >
+            </div>
+            <div class="modal-body" id="language-list">
+                <!-- Languages will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+    
+    <input type="file" id="file-input" accept=".lua,.html,.txt" onchange="handleFileOpen(event)">
+    
+    <div id="status" class="status">Saved!</div>
+
+    <!-- Monaco Editor -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.45.0/min/vs/loader.min.js"></script>
+    
+    <script>
+        let editor;
+        let currentFilename = 'Untitled.lua';
+        let currentLanguage = 'lua';
+        let autoSaveInterval;
+
+        // Language configuration
+        const languages = [
+            // ===== POPULAR LANGUAGES =====
+            { id: 'lua', name: 'Lua', icon: '🌙', ext: '.lua', preview: false, template: '-- Lua Script\n\nprint("Hello, World!")' },
+            { id: 'python', name: 'Python', icon: '🐍', ext: '.py', preview: false, template: '# Python Script\n\nprint("Hello, World!")' },
+            { id: 'javascript', name: 'JavaScript', icon: '🟨', ext: '.js', preview: true, template: '// JavaScript\n\nconsole.log("Hello, World!");' },
+            { id: 'typescript', name: 'TypeScript', icon: '🔷', ext: '.ts', preview: false, template: '// TypeScript\n\nconst message: string = "Hello, World!";\nconsole.log(message);' },
+            { id: 'java', name: 'Java', icon: '☕', ext: '.java', preview: false, template: 'public class Main {\n    public static void main(String[] args) {\n        System.out.println("Hello, World!");\n    }\n}' },
+            { id: 'cpp', name: 'C++', icon: '⚙️', ext: '.cpp', preview: false, template: '#include <iostream>\n\nint main() {\n    std::cout << "Hello, World!" << std::endl;\n    return 0;\n}' },
+            { id: 'c', name: 'C', icon: '⚡', ext: '.c', preview: false, template: '#include <stdio.h>\n\nint main() {\n    printf("Hello, World!\\n");\n    return 0;\n}' },
+            { id: 'csharp', name: 'C#', icon: '💜', ext: '.cs', preview: false, template: 'using System;\n\nclass Program {\n    static void Main() {\n        Console.WriteLine("Hello, World!");\n    }\n}' },
+            { id: 'go', name: 'Go', icon: '🔵', ext: '.go', preview: false, template: 'package main\n\nimport "fmt"\n\nfunc main() {\n    fmt.Println("Hello, World!")\n}' },
+            { id: 'rust', name: 'Rust', icon: '🦀', ext: '.rs', preview: false, template: 'fn main() {\n    println!("Hello, World!");\n}' },
+            { id: 'php', name: 'PHP', icon: '🐘', ext: '.php', preview: true, template: '<?php\n\necho "Hello, World!";\n\n?>' },
+            { id: 'ruby', name: 'Ruby', icon: '💎', ext: '.rb', preview: false, template: '# Ruby Script\n\nputs "Hello, World!"' },
+            
+            // ===== WEB LANGUAGES =====
+            { id: 'html', name: 'HTML', icon: '🌐', ext: '.html', preview: true, template: '<!DOCTYPE html>\n<html lang="en">\n<head>\n    <meta charset="UTF-8">\n    <meta name="viewport" content="width=device-width, initial-scale=1.0">\n    <title>Document</title>\n</head>\n<body>\n    <h1>Hello, World!</h1>\n</body>\n</html>' },
+            { id: 'css', name: 'CSS', icon: '🎨', ext: '.css', preview: true, template: '/* CSS Styles */\n\nbody {\n    font-family: Arial, sans-serif;\n    background: #f0f0f0;\n    margin: 0;\n    padding: 20px;\n}' },
+            { id: 'scss', name: 'SCSS', icon: '🌸', ext: '.scss', preview: false, template: '// SCSS\n\n$primary-color: #333;\n\nbody {\n    color: $primary-color;\n    font-family: Arial, sans-serif;\n}' },
+            { id: 'sass', name: 'Sass', icon: '💅', ext: '.sass', preview: false, template: '// Sass\n\n$primary-color: #333\n\nbody\n    color: $primary-color\n    font-family: Arial, sans-serif' },
+            { id: 'less', name: 'LESS', icon: '📘', ext: '.less', preview: false, template: '// LESS\n\n@primary-color: #333;\n\nbody {\n    color: @primary-color;\n    font-family: Arial, sans-serif;\n}' },
+            { id: 'stylus', name: 'Stylus', icon: '✒️', ext: '.styl', preview: false, template: '// Stylus\n\nprimary-color = #333\n\nbody\n    color primary-color\n    font-family Arial, sans-serif' },
+            { id: 'jsx', name: 'JSX', icon: '⚛️', ext: '.jsx', preview: false, template: '// JSX (React)\n\nfunction App() {\n    return (\n        <div>\n            <h1>Hello, World!</h1>\n        </div>\n    );\n}\n\nexport default App;' },
+            { id: 'tsx', name: 'TSX', icon: '⚛️', ext: '.tsx', preview: false, template: '// TSX (React + TypeScript)\n\ninterface Props {\n    message: string;\n}\n\nconst App: React.FC<Props> = ({ message }) => {\n    return <h1>{message}</h1>;\n};\n\nexport default App;' },
+            { id: 'vue', name: 'Vue', icon: '💚', ext: '.vue', preview: false, template: '<template>\n  <div>\n    <h1>{{ message }}</h1>\n  </div>\n</template>\n\n<scr'+'ipt>\nexport default {\n  data() {\n    return {\n      message: "Hello, World!"\n    }\n  }\n}\n</scr'+'ipt>\n\n<sty'+'le scoped>\nh1 {\n  color: #42b883;\n}\n</sty'+'le>' },
+            { id: 'svelte', name: 'Svelte', icon: '🔥', ext: '.svelte', preview: false, template: '<scr'+'ipt>\n  let message = "Hello, World!";\n</scr'+'ipt>\n\n<h1>{message}</h1>\n\n<sty'+'le>\n  h1 {\n    color: #ff3e00;\n  }\n</sty'+'le>' },
+            { id: 'pug', name: 'Pug', icon: '🐶', ext: '.pug', preview: false, template: '//- Pug (Jade)\n\ndoctype html\nhtml\n  head\n    title Hello\n  body\n    h1 Hello, World!' },
+            { id: 'handlebars', name: 'Handlebars', icon: '🎭', ext: '.hbs', preview: false, template: '{{!-- Handlebars Template --}}\n\n<h1>{{message}}</h1>\n<p>Welcome, {{name}}!</p>' },
+            { id: 'ejs', name: 'EJS', icon: '📄', ext: '.ejs', preview: false, template: '<!-- EJS Template -->\n\n<h1><%= message %></h1>\n<p>Welcome, <%= name %>!</p>' },
+            
+            // ===== MOBILE DEVELOPMENT =====
+            { id: 'swift', name: 'Swift', icon: '🍎', ext: '.swift', preview: false, template: '// Swift\nimport Foundation\n\nprint("Hello, World!")' },
+            { id: 'kotlin', name: 'Kotlin', icon: '🟣', ext: '.kt', preview: false, template: 'fun main() {\n    println("Hello, World!")\n}' },
+            { id: 'dart', name: 'Dart', icon: '🎯', ext: '.dart', preview: false, template: 'void main() {\n  print("Hello, World!");\n}' },
+            { id: 'objective-c', name: 'Objective-C', icon: '📱', ext: '.m', preview: false, template: '#import <Foundation/Foundation.h>\n\nint main() {\n    @autoreleasepool {\n        NSLog(@"Hello, World!");\n    }\n    return 0;\n}' },
+            { id: 'flutter', name: 'Flutter', icon: '🦋', ext: '.dart', preview: false, template: 'import \'package:flutter/material.dart\';\n\nvoid main() => runApp(MyApp());\n\nclass MyApp extends StatelessWidget {\n  @override\n  Widget build(BuildContext context) {\n    return MaterialApp(\n      home: Scaffold(\n        body: Center(\n          child: Text(\'Hello, World!\'),\n        ),\n      ),\n    );\n  }\n}' },
+            
+            // ===== DATA & CONFIG =====
+            { id: 'json', name: 'JSON', icon: '📋', ext: '.json', preview: false, template: '{\n  "message": "Hello, World!",\n  "status": "ok",\n  "data": []\n}' },
+            { id: 'json5', name: 'JSON5', icon: '📋', ext: '.json5', preview: false, template: '// JSON5 (Extended JSON)\n{\n  message: "Hello, World!",\n  status: \'ok\',\n  // Comments allowed!\n}' },
+            { id: 'jsonc', name: 'JSONC', icon: '📋', ext: '.jsonc', preview: false, template: '// JSON with Comments\n{\n  "message": "Hello, World!",\n  // This is a comment\n  "status": "ok"\n}' },
+            { id: 'xml', name: 'XML', icon: '📄', ext: '.xml', preview: false, template: '<?xml version="1.0" encoding="UTF-8"?>\n<root>\n    <message>Hello, World!</message>\n</root>' },
+            { id: 'yaml', name: 'YAML', icon: '📦', ext: '.yaml', preview: false, template: '# YAML Configuration\n\nname: Hello World\nversion: 1.0.0\nactive: true\nitems:\n  - first\n  - second' },
+            { id: 'toml', name: 'TOML', icon: '⚙️', ext: '.toml', preview: false, template: '# TOML Configuration\n\ntitle = "Hello World"\n\n[owner]\nname = "User"\n\n[database]\nserver = "localhost"' },
+            { id: 'ini', name: 'INI', icon: '📝', ext: '.ini', preview: false, template: '; INI Configuration\n\n[Settings]\nname=Hello World\nversion=1.0\n\n[Database]\nhost=localhost' },
+            { id: 'properties', name: 'Properties', icon: '⚙️', ext: '.properties', preview: false, template: '# Properties File\n\napp.name=Hello World\napp.version=1.0\nserver.port=8080' },
+            { id: 'env', name: 'ENV', icon: '🔐', ext: '.env', preview: false, template: '# Environment Variables\n\nAPP_NAME="Hello World"\nAPP_ENV=production\nDEBUG=false\nPORT=3000' },
+            
+            // ===== SCRIPTING =====
+            { id: 'shell', name: 'Shell Script', icon: '🐚', ext: '.sh', preview: false, template: '#!/bin/bash\n\necho "Hello, World!"' },
+            { id: 'bash', name: 'Bash', icon: '🐚', ext: '.bash', preview: false, template: '#!/bin/bash\n\necho "Hello, World!"\nread -p "Press enter to continue"' },
+            { id: 'zsh', name: 'Zsh', icon: '⚡', ext: '.zsh', preview: false, template: '#!/bin/zsh\n\necho "Hello, World!"' },
+            { id: 'fish', name: 'Fish', icon: '🐠', ext: '.fish', preview: false, template: '#!/usr/bin/env fish\n\necho "Hello, World!"' },
+            { id: 'powershell', name: 'PowerShell', icon: '💠', ext: '.ps1', preview: false, template: '# PowerShell Script\n\nWrite-Host "Hello, World!"\nRead-Host "Press Enter to continue"' },
+            { id: 'batch', name: 'Batch', icon: '🪟', ext: '.bat', preview: false, template: '@echo off\necho Hello, World!\npause' },
+            { id: 'cmd', name: 'CMD', icon: '⌨️', ext: '.cmd', preview: false, template: '@echo off\necho Hello, World!\npause' },
+            { id: 'perl', name: 'Perl', icon: '🐪', ext: '.pl', preview: false, template: '#!/usr/bin/perl\nuse strict;\nuse warnings;\n\nprint "Hello, World!\\n";' },
+            { id: 'tcl', name: 'Tcl', icon: '🪶', ext: '.tcl', preview: false, template: '#!/usr/bin/tclsh\n\nputs "Hello, World!"' },
+            { id: 'awk', name: 'AWK', icon: '🦅', ext: '.awk', preview: false, template: '#!/usr/bin/awk -f\n\nBEGIN {\n    print "Hello, World!"\n}' },
+            { id: 'sed', name: 'Sed', icon: '✂️', ext: '.sed', preview: false, template: '#!/bin/sed -f\n\n# Sed script\ns/Hello/Hello, World!/' },
+            { id: 'makefile', name: 'Makefile', icon: '🔨', ext: 'Makefile', preview: false, template: '# Makefile\n\n.PHONY: all\n\nall:\n\t@echo "Hello, World!"' },
+            
+            // ===== FUNCTIONAL LANGUAGES =====
+            { id: 'haskell', name: 'Haskell', icon: '𝝺', ext: '.hs', preview: false, template: '-- Haskell\n\nmain :: IO ()\nmain = putStrLn "Hello, World!"' },
+            { id: 'scala', name: 'Scala', icon: '🔺', ext: '.scala', preview: false, template: '// Scala\n\nobject HelloWorld {\n  def main(args: Array[String]): Unit = {\n    println("Hello, World!")\n  }\n}' },
+            { id: 'elixir', name: 'Elixir', icon: '💧', ext: '.ex', preview: false, template: '# Elixir\n\nIO.puts "Hello, World!"' },
+            { id: 'erlang', name: 'Erlang', icon: '📡', ext: '.erl', preview: false, template: '% Erlang\n\n-module(hello).\n-export([start/0]).\n\nstart() ->\n    io:format("Hello, World!~n").' },
+            { id: 'fsharp', name: 'F#', icon: '🔷', ext: '.fs', preview: false, template: '// F#\n\nprintfn "Hello, World!"' },
+            { id: 'clojure', name: 'Clojure', icon: '🔵', ext: '.clj', preview: false, template: ';; Clojure\n\n(println "Hello, World!")' },
+            { id: 'ocaml', name: 'OCaml', icon: '🐫', ext: '.ml', preview: false, template: '(* OCaml *)\n\nlet () = print_endline "Hello, World!"' },
+            { id: 'racket', name: 'Racket', icon: '🎾', ext: '.rkt', preview: false, template: '#lang racket\n\n(displayln "Hello, World!")' },
+            { id: 'elm', name: 'Elm', icon: '🌳', ext: '.elm', preview: false, template: '-- Elm\n\nmodule Main exposing (main)\n\nimport Html exposing (text)\n\nmain =\n    text "Hello, World!"' },
+            { id: 'purescript', name: 'PureScript', icon: '🟣', ext: '.purs', preview: false, template: '-- PureScript\n\nmodule Main where\n\nimport Prelude\nimport Effect.Console (log)\n\nmain = log "Hello, World!"' },
+            
+            // ===== DATABASE =====
+            { id: 'sql', name: 'SQL', icon: '🗄️', ext: '.sql', preview: false, template: '-- SQL Query\n\nSELECT * FROM users WHERE active = 1;\n\n-- Create Table\nCREATE TABLE example (\n    id INT PRIMARY KEY,\n    name VARCHAR(100)\n);' },
+            { id: 'mysql', name: 'MySQL', icon: '🐬', ext: '.mysql', preview: false, template: '-- MySQL\n\nSELECT \'Hello, World!\' AS message;' },
+            { id: 'postgresql', name: 'PostgreSQL', icon: '🐘', ext: '.pgsql', preview: false, template: '-- PostgreSQL\n\nSELECT \'Hello, World!\' AS message;' },
+            { id: 'plsql', name: 'PL/SQL', icon: '🏛️', ext: '.plsql', preview: false, template: '-- PL/SQL\n\nBEGIN\n    DBMS_OUTPUT.PUT_LINE(\'Hello, World!\');\nEND;' },
+            { id: 'tsql', name: 'T-SQL', icon: '🗃️', ext: '.tsql', preview: false, template: '-- T-SQL (SQL Server)\n\nPRINT \'Hello, World!\';\nGO' },
+            { id: 'mongodb', name: 'MongoDB', icon: '🍃', ext: '.mongodb', preview: false, template: '// MongoDB Query\n\ndb.users.find({ active: true });' },
+            { id: 'redis', name: 'Redis', icon: '🔴', ext: '.redis', preview: false, template: '# Redis Commands\n\nSET message "Hello, World!"\nGET message' },
+            { id: 'graphql', name: 'GraphQL', icon: '💟', ext: '.graphql', preview: false, template: '# GraphQL Schema\n\ntype Query {\n  hello: String\n  user(id: ID!): User\n}\n\ntype User {\n  id: ID!\n  name: String!\n}' },
+            { id: 'cypher', name: 'Cypher', icon: '🔗', ext: '.cypher', preview: false, template: '// Cypher (Neo4j)\n\nCREATE (n:Person {name: "Hello"})\nRETURN n' },
+            
+            // ===== MARKUP & DOCUMENTATION =====
+            { id: 'markdown', name: 'Markdown', icon: '📝', ext: '.md', preview: true, template: '# Hello, World!\n\nThis is a **Markdown** document.\n\n## Features\n\n- Item 1\n- Item 2\n- Item 3\n\n### Code Example\n\n```javascript\nconsole.log("Hello");\n```' },
+            { id: 'mdx', name: 'MDX', icon: '📝', ext: '.mdx', preview: false, template: '# Hello, World!\n\nimport Component from \'./Component\'\n\nThis is **MDX** - Markdown with JSX!\n\n<Component />' },
+            { id: 'latex', name: 'LaTeX', icon: '📄', ext: '.tex', preview: false, template: '\\documentclass{article}\n\\begin{document}\n\n\\title{Hello, World!}\n\\author{Author}\n\\maketitle\n\nHello, World!\n\n\\end{document}' },
+            { id: 'restructuredtext', name: 'reStructuredText', icon: '📃', ext: '.rst', preview: false, template: 'Hello, World!\n=============\n\nThis is **reStructuredText**.\n\n- Item 1\n- Item 2' },
+            { id: 'asciidoc', name: 'AsciiDoc', icon: '📖', ext: '.adoc', preview: false, template: '= Hello, World!\n\nThis is *AsciiDoc*.\n\n== Features\n\n* Item 1\n* Item 2' },
+            { id: 'textile', name: 'Textile', icon: '🧵', ext: '.textile', preview: false, template: 'h1. Hello, World!\n\nThis is *Textile* markup.\n\n* Item 1\n* Item 2' },
+            { id: 'org', name: 'Org Mode', icon: '📋', ext: '.org', preview: false, template: '#+TITLE: Hello, World!\n\n* Heading\n\nThis is *Org Mode*.\n\n- Item 1\n- Item 2' },
+            { id: 'mediawiki', name: 'MediaWiki', icon: '📚', ext: '.wiki', preview: false, template: '== Hello, World! ==\n\nThis is \'\'\'MediaWiki\'\'\' markup.\n\n* Item 1\n* Item 2' },
+            { id: 'bbcode', name: 'BBCode', icon: '💬', ext: '.bb', preview: false, template: '[b]Hello, World![/b]\n\n[list]\n[*] Item 1\n[*] Item 2\n[/list]' },
+            
+            // ===== SYSTEMS PROGRAMMING =====
+            { id: 'assembly', name: 'Assembly', icon: '🔩', ext: '.asm', preview: false, template: '; Assembly (x86)\n\nsection .data\n    msg db "Hello, World!", 0xA\n    len equ $ - msg\n\nsection .text\n    global _start\n\n_start:\n    mov eax, 4\n    mov ebx, 1\n    mov ecx, msg\n    mov edx, len\n    int 0x80\n\n    mov eax, 1\n    xor ebx, ebx\n    int 0x80' },
+            { id: 'nasm', name: 'NASM', icon: '⚙️', ext: '.nasm', preview: false, template: '; NASM Assembly\n\nsection .text\nglobal _start\n\n_start:\n    mov eax, 1\n    mov ebx, 0\n    int 0x80' },
+            { id: 'verilog', name: 'Verilog', icon: '🔌', ext: '.v', preview: false, template: '// Verilog\n\nmodule hello;\n    initial begin\n        $display("Hello, World!");\n        $finish;\n    end\nendmodule' },
+            { id: 'vhdl', name: 'VHDL', icon: '⚡', ext: '.vhd', preview: false, template: '-- VHDL\n\nlibrary IEEE;\nuse IEEE.STD_LOGIC_1164.ALL;\n\nentity hello is\nend hello;\n\narchitecture Behavioral of hello is\nbegin\n    process\n    begin\n        report "Hello, World!";\n        wait;\n    end process;\nend Behavioral;' },
+            { id: 'systemverilog', name: 'SystemVerilog', icon: '🔌', ext: '.sv', preview: false, template: '// SystemVerilog\n\nmodule hello;\n    initial begin\n        $display("Hello, World!");\n    end\nendmodule' },
+            
+            // ===== GAME DEVELOPMENT =====
+            { id: 'gdscript', name: 'GDScript', icon: '🎮', ext: '.gd', preview: false, template: '# GDScript (Godot)\n\nextends Node\n\nfunc _ready():\n    print("Hello, World!")' },
+            { id: 'glsl', name: 'GLSL', icon: '🎨', ext: '.glsl', preview: false, template: '// GLSL Shader\n\nvoid main() {\n    gl_FragColor = vec4(1.0, 1.0, 1.0, 1.0);\n}' },
+            { id: 'hlsl', name: 'HLSL', icon: '🎨', ext: '.hlsl', preview: false, template: '// HLSL Shader\n\nfloat4 main() : SV_Target {\n    return float4(1.0, 1.0, 1.0, 1.0);\n}' },
+            { id: 'cg', name: 'Cg', icon: '🎮', ext: '.cg', preview: false, template: '// Cg Shader\n\nfloat4 main() : COLOR {\n    return float4(1, 1, 1, 1);\n}' },
+            { id: 'wgsl', name: 'WGSL', icon: '🌐', ext: '.wgsl', preview: false, template: '// WGSL (WebGPU Shader)\n\n@fragment\nfn main() -> @location(0) vec4<f32> {\n    return vec4<f32>(1.0, 1.0, 1.0, 1.0);\n}' },
+            
+            // ===== ESOTERIC & EXPERIMENTAL =====
+            { id: 'julia', name: 'Julia', icon: '🟣', ext: '.jl', preview: false, template: '# Julia\n\nprintln("Hello, World!")' },
+            { id: 'nim', name: 'Nim', icon: '👑', ext: '.nim', preview: false, template: '# Nim\n\necho "Hello, World!"' },
+            { id: 'zig', name: 'Zig', icon: '⚡', ext: '.zig', preview: false, template: '// Zig\n\nconst std = @import("std");\n\npub fn main() !void {\n    const stdout = std.io.getStdOut().writer();\n    try stdout.print("Hello, World!\\n", .{});\n}' },
+            { id: 'crystal', name: 'Crystal', icon: '💎', ext: '.cr', preview: false, template: '# Crystal\n\nputs "Hello, World!"' },
+            { id: 'v', name: 'V', icon: '⚡', ext: '.v', preview: false, template: '// V\n\nfn main() {\n    println(\'Hello, World!\')\n}' },
+            { id: 'd', name: 'D', icon: '🔷', ext: '.d', preview: false, template: '// D\n\nimport std.stdio;\n\nvoid main() {\n    writeln("Hello, World!");\n}' },
+            { id: 'reason', name: 'Reason', icon: '🔴', ext: '.re', preview: false, template: '/* Reason */\n\nprint_endline("Hello, World!");' },
+            { id: 'rescript', name: 'ReScript', icon: '🔴', ext: '.res', preview: false, template: '// ReScript\n\nJs.log("Hello, World!")' },
+            { id: 'moonscript', name: 'MoonScript', icon: '🌙', ext: '.moon', preview: false, template: '-- MoonScript\n\nprint "Hello, World!"' },
+            { id: 'fennel', name: 'Fennel', icon: '🌿', ext: '.fnl', preview: false, template: ';; Fennel\n\n(print "Hello, World!")' },
+            
+            // ===== BLOCKCHAIN & WEB3 =====
+            { id: 'solidity', name: 'Solidity', icon: '⬟', ext: '.sol', preview: false, template: '// SPDX-License-Identifier: MIT\npragma solidity ^0.8.0;\n\ncontract HelloWorld {\n    function sayHello() public pure returns (string memory) {\n        return "Hello, World!";\n    }\n}' },
+            { id: 'vyper', name: 'Vyper', icon: '🐍', ext: '.vy', preview: false, template: '# Vyper\n\n@external\n@view\ndef say_hello() -> String[13]:\n    return "Hello, World!"' },
+            { id: 'cairo', name: 'Cairo', icon: '🏛️', ext: '.cairo', preview: false, template: '# Cairo (StarkNet)\n\nfunc main():\n    return ()\nend' },
+            { id: 'move', name: 'Move', icon: '💫', ext: '.move', preview: false, template: '// Move (Blockchain)\n\nmodule hello {\n    public fun say_hello() {\n        // Hello, World!\n    }\n}' },
+            
+            // ===== DATA SCIENCE =====
+            { id: 'r', name: 'R', icon: '📊', ext: '.r', preview: false, template: '# R Script\n\nprint("Hello, World!")' },
+            { id: 'matlab', name: 'MATLAB', icon: '📈', ext: '.m', preview: false, template: '% MATLAB\n\ndisp(\'Hello, World!\')' },
+            { id: 'octave', name: 'Octave', icon: '🎵', ext: '.m', preview: false, template: '% GNU Octave\n\ndisp("Hello, World!")' },
+            { id: 'mathematica', name: 'Mathematica', icon: '∑', ext: '.wl', preview: false, template: '(* Mathematica *)\n\nPrint["Hello, World!"]' },
+            { id: 'sas', name: 'SAS', icon: '📊', ext: '.sas', preview: false, template: '/* SAS */\n\ndata _null_;\n    put "Hello, World!";\nrun;' },
+            { id: 'stata', name: 'Stata', icon: '📉', ext: '.do', preview: false, template: '* Stata\n\ndisplay "Hello, World!"' },
+            
+            // ===== LEGACY & VINTAGE =====
+            { id: 'fortran', name: 'Fortran', icon: '🔢', ext: '.f90', preview: false, template: '! Fortran\n\nprogram hello\n    print *, "Hello, World!"\nend program hello' },
+            { id: 'cobol', name: 'COBOL', icon: '🏦', ext: '.cob', preview: false, template: '       IDENTIFICATION DIVISION.\n       PROGRAM-ID. HELLO-WORLD.\n       PROCEDURE DIVISION.\n           DISPLAY "Hello, World!".\n           STOP RUN.' },
+            { id: 'pascal', name: 'Pascal', icon: '🔺', ext: '.pas', preview: false, template: 'program HelloWorld;\nbegin\n    WriteLn(\'Hello, World!\');\nend.' },
+            { id: 'ada', name: 'Ada', icon: '🎯', ext: '.adb', preview: false, template: '-- Ada\n\nwith Ada.Text_IO;\nuse Ada.Text_IO;\n\nprocedure Hello is\nbegin\n    Put_Line("Hello, World!");\nend Hello;' },
+            { id: 'algol', name: 'ALGOL', icon: '🔢', ext: '.alg', preview: false, template: 'BEGIN\n    PRINT("Hello, World!")\nEND' },
+            { id: 'modula2', name: 'Modula-2', icon: '📦', ext: '.mod', preview: false, template: 'MODULE Hello;\n\nFROM InOut IMPORT WriteString;\n\nBEGIN\n    WriteString("Hello, World!");\nEND Hello.' },
+            { id: 'basic', name: 'BASIC', icon: '🎮', ext: '.bas', preview: false, template: '10 PRINT "Hello, World!"\n20 END' },
+            { id: 'qbasic', name: 'QBasic', icon: '💾', ext: '.bas', preview: false, template: 'PRINT "Hello, World!"\nEND' },
+            { id: 'visualbasic', name: 'Visual Basic', icon: '🔷', ext: '.vb', preview: false, template: '\' Visual Basic\n\nModule Program\n    Sub Main()\n        Console.WriteLine("Hello, World!")\n    End Sub\nEnd Module' },
+            { id: 'vbscript', name: 'VBScript', icon: '📜', ext: '.vbs', preview: false, template: '\' VBScript\n\nWScript.Echo "Hello, World!"' },
+            
+            // ===== LOGIC & FORMAL =====
+            { id: 'lisp', name: 'Lisp', icon: '🔵', ext: '.lisp', preview: false, template: ';; Lisp\n\n(print "Hello, World!")' },
+            { id: 'scheme', name: 'Scheme', icon: '🔷', ext: '.scm', preview: false, template: ';; Scheme\n\n(display "Hello, World!")' },
+            { id: 'prolog', name: 'Prolog', icon: '🧠', ext: '.pl', preview: false, template: '% Prolog\n\n:- initialization(main).\n\nmain :-\n    write(\'Hello, World!\'), nl,\n    halt.' },
+            { id: 'mercury', name: 'Mercury', icon: '☿', ext: '.m', preview: false, template: ':- module hello.\n:- interface.\n:- import_module io.\n:- pred main(io::di, io::uo) is det.\n\n:- implementation.\n\nmain(!IO) :-\n    io.write_string("Hello, World!\\n", !IO).' },
+            { id: 'idris', name: 'Idris', icon: '🔷', ext: '.idr', preview: false, template: '-- Idris\n\nmodule Main\n\nmain : IO ()\nmain = putStrLn "Hello, World!"' },
+            { id: 'agda', name: 'Agda', icon: '∀', ext: '.agda', preview: false, template: '-- Agda\n\nmodule hello where\n\nopen import IO\n\nmain = run (putStrLn "Hello, World!")' },
+            { id: 'coq', name: 'Coq', icon: '🐓', ext: '.v', preview: false, template: '(* Coq *)\n\nRequire Import Coq.Strings.String.\n\nDefinition hello := "Hello, World!".'},
+            { id: 'lean', name: 'Lean', icon: '∃', ext: '.lean', preview: false, template: '-- Lean\n\n#eval "Hello, World!"' },
+            
+            // ===== AUTOMATION & DEVOPS =====
+            { id: 'dockerfile', name: 'Dockerfile', icon: '🐳', ext: 'Dockerfile', preview: false, template: '# Dockerfile\n\nFROM ubuntu:latest\n\nRUN echo "Hello, World!"\n\nCMD ["echo", "Hello, World!"]' },
+            { id: 'docker-compose', name: 'Docker Compose', icon: '🐳', ext: 'docker-compose.yml', preview: false, template: '# Docker Compose\n\nversion: \'3\'\n\nservices:\n  app:\n    image: ubuntu:latest\n    command: echo "Hello, World!"' },
+            { id: 'vagrant', name: 'Vagrantfile', icon: '📦', ext: 'Vagrantfile', preview: false, template: '# Vagrantfile\n\nVagrant.configure("2") do |config|\n  config.vm.box = "ubuntu/focal64"\nend' },
+            { id: 'ansible', name: 'Ansible', icon: '⚙️', ext: '.yml', preview: false, template: '# Ansible Playbook\n\n---\n- name: Hello World\n  hosts: all\n  tasks:\n    - name: Print message\n      debug:\n        msg: "Hello, World!"' },
+            { id: 'terraform', name: 'Terraform', icon: '🏗️', ext: '.tf', preview: false, template: '# Terraform\n\nresource "null_resource" "hello" {\n  provisioner "local-exec" {\n    command = "echo Hello, World!"\n  }\n}' },
+            { id: 'jenkinsfile', name: 'Jenkinsfile', icon: '🔨', ext: 'Jenkinsfile', preview: false, template: '// Jenkinsfile\n\npipeline {\n    agent any\n    stages {\n        stage(\'Hello\') {\n            steps {\n                echo \'Hello, World!\'\n            }\n        }\n    }\n}' },
+            { id: 'gitlab-ci', name: 'GitLab CI', icon: '🦊', ext: '.gitlab-ci.yml', preview: false, template: '# GitLab CI\n\nhello:\n  script:\n    - echo "Hello, World!"' },
+            { id: 'github-actions', name: 'GitHub Actions', icon: '🐙', ext: '.yml', preview: false, template: '# GitHub Actions\n\nname: Hello\n\non: [push]\n\njobs:\n  hello:\n    runs-on: ubuntu-latest\n    steps:\n      - run: echo "Hello, World!"' },
+            { id: 'circleci', name: 'CircleCI', icon: '⭕', ext: '.circleci/config.yml', preview: false, template: '# CircleCI\n\nversion: 2.1\n\njobs:\n  hello:\n    docker:\n      - image: ubuntu\n    steps:\n      - run: echo "Hello, World!"' },
+            
+            // ===== CONFIG & BUILD =====
+            { id: 'cmake', name: 'CMake', icon: '🏗️', ext: 'CMakeLists.txt', preview: false, template: '# CMake\n\ncmake_minimum_required(VERSION 3.0)\nproject(Hello)\n\nmessage("Hello, World!")' },
+            { id: 'gradle', name: 'Gradle', icon: '🐘', ext: 'build.gradle', preview: false, template: '// Gradle\n\nplugins {\n    id \'java\'\n}\n\ntask hello {\n    doLast {\n        println \'Hello, World!\'\n    }\n}' },
+            { id: 'maven', name: 'Maven', icon: '📦', ext: 'pom.xml', preview: false, template: '<!-- Maven POM -->\n\n<project>\n    <modelVersion>4.0.0</modelVersion>\n    <groupId>com.example</groupId>\n    <artifactId>hello</artifactId>\n    <version>1.0</version>\n</project>' },
+            { id: 'bazel', name: 'Bazel', icon: '🏗️', ext: 'BUILD', preview: false, template: '# Bazel BUILD file\n\nsh_binary(\n    name = "hello",\n    srcs = ["hello.sh"],\n)' },
+            { id: 'ant', name: 'Ant', icon: '🐜', ext: 'build.xml', preview: false, template: '<!-- Apache Ant -->\n\n<project name="hello" default="hello">\n    <target name="hello">\n        <echo message="Hello, World!"/>\n    </target>\n</project>' },
+            { id: 'meson', name: 'Meson', icon: '🏗️', ext: 'meson.build', preview: false, template: '# Meson\n\nproject(\'hello\', \'c\')\n\nmessage(\'Hello, World!\')' },
+            { id: 'scons', name: 'SCons', icon: '🔨', ext: 'SConstruct', preview: false, template: '# SCons\n\nprint("Hello, World!")' },
+            { id: 'ninja', name: 'Ninja', icon: '🥷', ext: 'build.ninja', preview: false, template: '# Ninja Build\n\nrule hello\n  command = echo "Hello, World!"\n\nbuild hello: hello' },
+            
+            // ===== MISC & SPECIALIZED =====
+            { id: 'coffeescript', name: 'CoffeeScript', icon: '☕', ext: '.coffee', preview: false, template: '# CoffeeScript\n\nconsole.log "Hello, World!"' },
+            { id: 'livescript', name: 'LiveScript', icon: '📜', ext: '.ls', preview: false, template: '# LiveScript\n\nconsole.log "Hello, World!"' },
+            { id: 'groovy', name: 'Groovy', icon: '🎵', ext: '.groovy', preview: false, template: '// Groovy\n\nprintln "Hello, World!"' },
+            { id: 'apex', name: 'Apex', icon: '☁️', ext: '.cls', preview: false, template: '// Apex (Salesforce)\n\nSystem.debug(\'Hello, World!\');' },
+            { id: 'apl', name: 'APL', icon: '⍝', ext: '.apl', preview: false, template: '⍝ APL\n\n\'Hello, World!\'' },
+            { id: 'smalltalk', name: 'Smalltalk', icon: '💬', ext: '.st', preview: false, template: '"Smalltalk"\n\nTranscript show: \'Hello, World!\'.' },
+            { id: 'logo', name: 'Logo', icon: '🐢', ext: '.logo', preview: false, template: '; Logo\n\nPRINT [Hello, World!]' },
+            { id: 'forth', name: 'Forth', icon: '4️⃣', ext: '.fth', preview: false, template: '\\ Forth\n\n." Hello, World!" CR' },
+            { id: 'j', name: 'J', icon: '🔤', ext: '.ijs', preview: false, template: 'NB. J\n\necho \'Hello, World!\'' },
+            { id: 'k', name: 'K', icon: '🔑', ext: '.k', preview: false, template: '/ K\n\n`0: "Hello, World!"' },
+            { id: 'processing', name: 'Processing', icon: '🎨', ext: '.pde', preview: false, template: '// Processing\n\nvoid setup() {\n  println("Hello, World!");\n}' },
+            { id: 'openscad', name: 'OpenSCAD', icon: '📐', ext: '.scad', preview: false, template: '// OpenSCAD\n\necho("Hello, World!");' },
+            { id: 'postscript', name: 'PostScript', icon: '📄', ext: '.ps', preview: false, template: '%!PS\n\n/Courier findfont\n20 scalefont setfont\n100 100 moveto\n(Hello, World!) show\nshowpage' },
+            { id: 'robotframework', name: 'Robot Framework', icon: '🤖', ext: '.robot', preview: false, template: '*** Test Cases ***\nHello Test\n    Log    Hello, World!' },
+            { id: 'gherkin', name: 'Gherkin', icon: '🥒', ext: '.feature', preview: false, template: '# Gherkin\n\nFeature: Hello\n  Scenario: Say Hello\n    Given I say\n    Then I get "Hello, World!"' },
+            { id: 'abl', name: 'ABL', icon: '📊', ext: '.p', preview: false, template: '/* ABL (Progress) */\n\nMESSAGE "Hello, World!" VIEW-AS ALERT-BOX.' },
+            { id: 'abap', name: 'ABAP', icon: '🏢', ext: '.abap', preview: false, template: '* ABAP\n\nREPORT zhello.\n\nWRITE: / \'Hello, World!\'.' },
+            { id: 'gdl', name: 'GDL', icon: '🏗️', ext: '.gdl', preview: false, template: '! GDL (ArchiCAD)\n\nTEXT2 0, 0, "Hello, World!"' },
+            { id: 'hcl', name: 'HCL', icon: '⚙️', ext: '.hcl', preview: false, template: '# HCL (HashiCorp)\n\nvariable "message" {\n  default = "Hello, World!"\n}' },
+            { id: 'dhall', name: 'Dhall', icon: '🔧', ext: '.dhall', preview: false, template: '-- Dhall\n\nlet message = "Hello, World!"\nin message' },
+            { id: 'pkl', name: 'Pkl', icon: '🥒', ext: '.pkl', preview: false, template: '// Pkl (Apple)\n\nmessage = "Hello, World!"' },
+            { id: 'bicep', name: 'Bicep', icon: '💪', ext: '.bicep', preview: false, template: '// Bicep (Azure)\n\nvar message = \'Hello, World!\'' },
+            { id: 'pulumi', name: 'Pulumi', icon: '🏗️', ext: '.ts', preview: false, template: '// Pulumi\n\nimport * as pulumi from "@pulumi/pulumi";\n\nexport const message = "Hello, World!";' },
+            { id: 'jsonnet', name: 'Jsonnet', icon: '📋', ext: '.jsonnet', preview: false, template: '// Jsonnet\n\n{\n  message: "Hello, World!"\n}' },
+            { id: 'cue', name: 'CUE', icon: '🎯', ext: '.cue', preview: false, template: '// CUE\n\nmessage: "Hello, World!"' },
+            { id: 'nix', name: 'Nix', icon: '❄️', ext: '.nix', preview: false, template: '# Nix\n\nwith import <nixpkgs> {};\n\nstdenv.mkDerivation {\n  name = "hello";\n}' },
+            { id: 'plantuml', name: 'PlantUML', icon: '📊', ext: '.puml', preview: false, template: '@startuml\n\nalice -> bob: Hello, World!\n\n@enduml' },
+            { id: 'graphviz', name: 'Graphviz', icon: '🕸️', ext: '.dot', preview: false, template: '// Graphviz DOT\n\ndigraph G {\n    Hello -> World\n}' },
+            { id: 'mermaid', name: 'Mermaid', icon: '🧜', ext: '.mmd', preview: false, template: '%%{init: {\'theme\':\'base\'}}%%\ngraph TD\n    A[Hello] --> B[World]' },
+            { id: 'plaintext', name: 'Plain Text', icon: '📄', ext: '.txt', preview: false, template: 'Hello, World!\n\nThis is a plain text file.' },
+            { id: 'binary', name: 'Binary', icon: '💾', ext: '.bin', preview: false, template: '01001000 01100101 01101100 01101100 01101111 00101100 00100000 01010111 01101111 01110010 01101100 01100100 00100001\n\n// This says "Hello, World!" in binary\n// Each byte represents an ASCII character' },
+        ];
+
+        // Initialize Monaco Editor
+        require.config({ 
+            paths: { 
+                'vs': 'https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.45.0/min/vs' 
+            } 
+        });
+
+        // Disable web workers to avoid CORS issues
+        window.MonacoEnvironment = {
+            getWorker: function (workerId, label) {
+                return undefined;
+            }
+        };
+
+        require(['vs/editor/editor.main'], function() {
+            // Define custom dark theme
+            monaco.editor.defineTheme('lua-dark', {
+                base: 'vs-dark',
+                inherit: true,
+                rules: [
+                    { token: 'keyword', foreground: 'C586C0', fontStyle: 'bold' },
+                    { token: 'string', foreground: 'CE9178' },
+                    { token: 'number', foreground: 'B5CEA8' },
+                    { token: 'comment', foreground: '6A9955' },
+                    { token: 'function', foreground: 'DCDCAA' },
+                ],
+                colors: {
+                    'editor.background': '#1e1e1e',
+                    'editor.foreground': '#d4d4d4',
+                    'editorLineNumber.foreground': '#858585',
+                    'editor.selectionBackground': '#264f78',
+                    'editor.inactiveSelectionBackground': '#3a3d41'
+                }
+            });
+
+            // Create editor
+            const savedTheme = localStorage.getItem('editor_theme') || 'vs-dark';
+            const savedFontSize = parseInt(localStorage.getItem('font_size')) || 14;
+            const savedFontFamily = localStorage.getItem('font_family') || "'JetBrains Mono', 'Fira Code', monospace";
+            const savedMinimap = localStorage.getItem('minimap') !== 'false';
+            const savedLineNumbers = localStorage.getItem('line_numbers') !== 'false';
+            const savedWordWrap = localStorage.getItem('word_wrap') === 'true';
+            
+            editor = monaco.editor.create(document.getElementById('editor-container'), {
+                value: loadFromStorage(),
+                language: 'lua',
+                theme: savedTheme,
+                fontSize: savedFontSize,
+                fontFamily: savedFontFamily,
+                minimap: { enabled: savedMinimap },
+                automaticLayout: true,
+                scrollBeyondLastLine: false,
+                folding: true,
+                lineNumbers: savedLineNumbers ? 'on' : 'off',
+                wordWrap: savedWordWrap ? 'on' : 'off',
+                roundedSelection: true,
+                cursorBlinking: 'smooth',
+                cursorSmoothCaretAnimation: 'on',
+                smoothScrolling: true,
+                formatOnPaste: true,
+                formatOnType: true,
+                autoClosingBrackets: 'always',
+                autoClosingQuotes: 'always',
+                autoIndent: 'full',
+                tabSize: 4,
+                insertSpaces: false
+            });
+
+            // Auto-save every 2 seconds (if enabled)
+            editor.onDidChangeModelContent(() => {
+                const autoSaveEnabled = localStorage.getItem('auto_save') !== 'false';
+                if (autoSaveEnabled) {
+                    clearTimeout(autoSaveInterval);
+                    autoSaveInterval = setTimeout(() => {
+                        saveToStorage();
+                    }, 2000);
+                }
+            });
+
+            // Load saved filename
+            const savedFilename = localStorage.getItem('editor_filename');
+            if (savedFilename) {
+                currentFilename = savedFilename;
+                updateFilename();
+            }
+
+            // Update active language button
+            updateLanguageButtons();
+            populateLanguages();
+        });
+
+        // Populate language list in modal
+        function populateLanguages() {
+            const list = document.getElementById('language-list');
+            list.innerHTML = '';
+            
+            languages.forEach(lang => {
+                const item = document.createElement('div');
+                item.className = 'language-item';
+                if (lang.id === currentLanguage) {
+                    item.classList.add('active');
+                }
+                
+                item.innerHTML = `
+                    <span class="language-icon">${lang.icon}</span>
+                    <div class="language-info">
+                        <div class="language-name">${lang.name}</div>
+                        <div class="language-ext">${lang.ext}</div>
+                    </div>
+                `;
+                
+                item.onclick = () => {
+                    switchLanguage(lang.id);
+                    closeLanguageModal();
+                };
+                
+                list.appendChild(item);
+            });
+        }
+
+        // Filter languages based on search
+        function filterLanguages() {
+            const search = document.getElementById('language-search').value.toLowerCase();
+            const items = document.querySelectorAll('.language-item');
+            let hasResults = false;
+            
+            items.forEach(item => {
+                const name = item.querySelector('.language-name').textContent.toLowerCase();
+                const ext = item.querySelector('.language-ext').textContent.toLowerCase();
+                
+                if (name.includes(search) || ext.includes(search)) {
+                    item.style.display = 'flex';
+                    hasResults = true;
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+            
+            // Show "no results" message
+            let noResults = document.querySelector('.no-results');
+            if (!hasResults && search) {
+                if (!noResults) {
+                    noResults = document.createElement('div');
+                    noResults.className = 'no-results';
+                    noResults.textContent = 'No languages found';
+                    document.getElementById('language-list').appendChild(noResults);
+                }
+            } else if (noResults) {
+                noResults.remove();
+            }
+        }
+
+        // Open language modal
+        function openLanguageModal() {
+            document.getElementById('language-modal').classList.add('show');
+            document.getElementById('language-search').value = '';
+            document.getElementById('language-search').focus();
+            populateLanguages();
+        }
+
+        // Close language modal
+        function closeLanguageModal() {
+            document.getElementById('language-modal').classList.remove('show');
+        }
+
+        // Close modal when clicking backdrop
+        function closeModalOnBackdrop(event) {
+            if (event.target.id === 'language-modal') {
+                closeLanguageModal();
+            }
+        }
+
+        // Handle Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeLanguageModal();
+                closeSettings();
+            }
+        });
+
+        // Settings Functions
+        function openSettings() {
+            document.getElementById('settings-modal').classList.add('show');
+            loadSettings();
+        }
+
+        function closeSettings() {
+            document.getElementById('settings-modal').classList.remove('show');
+        }
+
+        function closeSettingsOnBackdrop(event) {
+            if (event.target.id === 'settings-modal') {
+                closeSettings();
+            }
+        }
+
+        function loadSettings() {
+            // Load saved settings
+            const savedTheme = localStorage.getItem('editor_theme') || 'vs-dark';
+            const savedBgTheme = localStorage.getItem('bg_theme') || 'gradient';
+            const savedFontSize = localStorage.getItem('font_size') || '14';
+            const savedFontFamily = localStorage.getItem('font_family') || "'JetBrains Mono', 'Fira Code', monospace";
+            const savedMinimap = localStorage.getItem('minimap') !== 'false';
+            const savedLineNumbers = localStorage.getItem('line_numbers') !== 'false';
+            const savedWordWrap = localStorage.getItem('word_wrap') === 'true';
+            const savedAutoSave = localStorage.getItem('auto_save') !== 'false';
+
+            document.getElementById('editor-theme').value = savedTheme;
+            document.getElementById('bg-theme').value = savedBgTheme;
+            document.getElementById('font-size').value = savedFontSize;
+            document.getElementById('font-size-value').textContent = savedFontSize;
+            document.getElementById('font-family').value = savedFontFamily;
+            document.getElementById('minimap').checked = savedMinimap;
+            document.getElementById('line-numbers').checked = savedLineNumbers;
+            document.getElementById('word-wrap').checked = savedWordWrap;
+            document.getElementById('auto-save').checked = savedAutoSave;
+        }
+
+        function changeEditorTheme(theme) {
+            monaco.editor.setTheme(theme);
+            localStorage.setItem('editor_theme', theme);
+            showStatus('Theme changed to ' + theme);
+        }
+
+        function changeBackgroundTheme(theme) {
+            const body = document.body;
+            body.className = body.className.replace(/bg-\w+/g, '');
+            
+            if (theme !== 'gradient') {
+                body.classList.add('bg-' + theme);
+            }
+            
+            localStorage.setItem('bg_theme', theme);
+            showStatus('Background changed to ' + theme);
+        }
+
+        function changeFontSize(size) {
+            editor.updateOptions({ fontSize: parseInt(size) });
+            document.getElementById('font-size-value').textContent = size;
+            localStorage.setItem('font_size', size);
+        }
+
+        function changeFontFamily(family) {
+            editor.updateOptions({ fontFamily: family });
+            localStorage.setItem('font_family', family);
+            showStatus('Font family changed');
+        }
+
+        function toggleMinimap(enabled) {
+            editor.updateOptions({ minimap: { enabled: enabled } });
+            localStorage.setItem('minimap', enabled);
+        }
+
+        function toggleLineNumbers(enabled) {
+            editor.updateOptions({ lineNumbers: enabled ? 'on' : 'off' });
+            localStorage.setItem('line_numbers', enabled);
+        }
+
+        function toggleWordWrap(enabled) {
+            editor.updateOptions({ wordWrap: enabled ? 'on' : 'off' });
+            localStorage.setItem('word_wrap', enabled);
+        }
+
+        function toggleAutoSave(enabled) {
+            localStorage.setItem('auto_save', enabled);
+            if (enabled) {
+                showStatus('Auto-save enabled');
+            } else {
+                showStatus('Auto-save disabled');
+            }
+        }
+
+        function resetSettings() {
+            if (confirm('Reset all settings to defaults?')) {
+                localStorage.removeItem('editor_theme');
+                localStorage.removeItem('bg_theme');
+                localStorage.removeItem('font_size');
+                localStorage.removeItem('font_family');
+                localStorage.removeItem('minimap');
+                localStorage.removeItem('line_numbers');
+                localStorage.removeItem('word_wrap');
+                localStorage.removeItem('auto_save');
+                
+                // Apply defaults
+                changeEditorTheme('vs-dark');
+                changeBackgroundTheme('gradient');
+                changeFontSize(14);
+                changeFontFamily("'JetBrains Mono', 'Fira Code', monospace");
+                toggleMinimap(true);
+                toggleLineNumbers(true);
+                toggleWordWrap(false);
+                toggleAutoSave(true);
+                
+                loadSettings();
+                showStatus('Settings reset to defaults');
+            }
+        }
+
+        // Apply saved settings on load
+        window.addEventListener('load', () => {
+            const savedBgTheme = localStorage.getItem('bg_theme');
+            if (savedBgTheme && savedBgTheme !== 'gradient') {
+                document.body.classList.add('bg-' + savedBgTheme);
+            }
+        });
+
+        // Load content from localStorage
+        function loadFromStorage() {
+            const savedLang = localStorage.getItem('editor_language') || 'lua';
+            currentLanguage = savedLang;
+            
+            const saved = localStorage.getItem(`editor_content_${currentLanguage}`);
+            
+            if (currentLanguage === 'lua') {
+                return saved || '-- Welcome to Lua Editor\n-- Your code is automatically saved!\n\nprint("Hello, World!")';
+            } else {
+                return saved || '<!DOCTYPE html>\n<html lang="en">\n<head>\n    <meta charset="UTF-8">\n    <meta name="viewport" content="width=device-width, initial-scale=1.0">\n    <title>Document</title>\n</head>\n<body>\n    <h1>Hello, World!</h1>\n</body>\n</html>';
+            }
+        }
+
+        // Save content to localStorage
+        function saveToStorage() {
+            if (editor) {
+                localStorage.setItem(`editor_content_${currentLanguage}`, editor.getValue());
+                localStorage.setItem('editor_filename', currentFilename);
+                localStorage.setItem('editor_language', currentLanguage);
+            }
+        }
+
+        // Open file dialog
+        function openFile() {
+            document.getElementById('file-input').click();
+        }
+
+        // Handle file opening
+        function handleFileOpen(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                // Detect language from file extension
+                const ext = '.' + file.name.split('.').pop().toLowerCase();
+                const detectedLang = languages.find(l => l.ext === ext);
+                
+                if (detectedLang) {
+                    switchLanguage(detectedLang.id);
+                }
+                
+                editor.setValue(e.target.result);
+                currentFilename = file.name;
+                updateFilename();
+                saveToStorage();
+                showStatus('File loaded!');
+            };
+            reader.readAsText(file);
+            
+            // Reset input
+            event.target.value = '';
+        }
+
+        // Save file
+        function saveFile() {
+            const langConfig = languages.find(l => l.id === currentLanguage);
+            const defaultExt = langConfig ? langConfig.ext : '.txt';
+            const defaultName = currentFilename.includes('.') ? currentFilename : `Untitled${defaultExt}`;
+            
+            let filename = prompt('Enter filename:', defaultName);
+            
+            // If user cancels or enters empty name, use current filename
+            if (filename === null) return;
+            if (filename.trim() === '') filename = defaultName;
+            
+            // Add appropriate extension if not present
+            if (!filename.includes('.')) {
+                filename += defaultExt;
+            }
+            
+            const content = editor.getValue();
+            const blob = new Blob([content], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            a.click();
+            
+            URL.revokeObjectURL(url);
+            
+            // Update current filename
+            currentFilename = filename;
+            updateFilename();
+            saveToStorage();
+            
+            showStatus('File saved as ' + filename);
+        }
+
+        // Switch language
+        function switchLanguage(langId) {
+            if (langId === currentLanguage) return;
+            
+            const langConfig = languages.find(l => l.id === langId);
+            if (!langConfig) return;
+            
+            // Save current content before switching
+            saveToStorage();
+            
+            currentLanguage = langId;
+            
+            // Load content for the new language
+            const content = localStorage.getItem(`editor_content_${langId}`);
+            
+            if (content) {
+                editor.setValue(content);
+            } else {
+                // Set default template for the language
+                editor.setValue(langConfig.template);
+                currentFilename = `Untitled${langConfig.ext}`;
+            }
+            
+            // Update Monaco language
+            monaco.editor.setModelLanguage(editor.getModel(), langId);
+            
+            // Update filename if it was default
+            const savedFilename = localStorage.getItem('editor_filename');
+            if (savedFilename && savedFilename.endsWith(langConfig.ext)) {
+                currentFilename = savedFilename;
+            } else {
+                currentFilename = `Untitled${langConfig.ext}`;
+            }
+            
+            updateFilename();
+            updateLanguageButtons();
+            saveToStorage();
+            
+            showStatus(`Switched to ${langConfig.name}`);
+        }
+
+        // Update language button states
+        function updateLanguageButtons() {
+            const langConfig = languages.find(l => l.id === currentLanguage);
+            if (!langConfig) return;
+            
+            // Update language display
+            document.getElementById('current-lang').textContent = langConfig.name;
+            
+            // Show/hide appropriate buttons based on language
+            const runBtn = document.getElementById('run-btn');
+            const previewBtn = document.getElementById('preview-btn');
+            const consoleTitle = document.getElementById('console-title');
+            const consoleInput = document.getElementById('console-input');
+            
+            if (langConfig.preview) {
+                runBtn.style.display = 'none';
+                previewBtn.style.display = 'inline-block';
+                consoleTitle.textContent = '📋 Console / Preview';
+                consoleInput.placeholder = `Type ${langConfig.name} command and press Enter`;
+            } else {
+                runBtn.style.display = 'inline-block';
+                previewBtn.style.display = 'none';
+                consoleTitle.textContent = '📋 Console Output';
+                consoleInput.placeholder = `Type ${langConfig.name} command and press Enter`;
+            }
+            
+            // Update modal active state
+            const items = document.querySelectorAll('.language-item');
+            items.forEach((item, index) => {
+                if (languages[index].id === currentLanguage) {
+                    item.classList.add('active');
+                } else {
+                    item.classList.remove('active');
+                }
+            });
+        }
+
+        // Clear editor
+        function clearEditor() {
+            if (confirm('Are you sure you want to clear the editor?')) {
+                editor.setValue('');
+                showStatus('Editor cleared!');
+            }
+        }
+
+        // New file
+        function newFile() {
+            if (confirm('Create a new file? Current content will be saved to storage.')) {
+                saveToStorage();
+                
+                const langConfig = languages.find(l => l.id === currentLanguage);
+                editor.setValue(langConfig.template);
+                currentFilename = `Untitled${langConfig.ext}`;
+                
+                updateFilename();
+                showStatus('New file created!');
+            }
+        }
+
+        // Update filename display
+        function updateFilename() {
+            document.getElementById('filename').textContent = currentFilename;
+        }
+
+        // Show status message
+        function showStatus(message) {
+            const status = document.getElementById('status');
+            status.textContent = message;
+            status.classList.add('show');
+            setTimeout(() => {
+                status.classList.remove('show');
+            }, 2000);
+        }
+
+        // Save before closing
+        window.addEventListener('beforeunload', () => {
+            saveToStorage();
+        });
+
+        // Keyboard shortcuts
+        window.addEventListener('keydown', (e) => {
+            // Ctrl/Cmd + S to save
+            if ((e.ctrlKey || e.metaKey) && e.key === 's') {
+                e.preventDefault();
+                saveFile();
+            }
+            // Ctrl/Cmd + O to open
+            if ((e.ctrlKey || e.metaKey) && e.key === 'o') {
+                e.preventDefault();
+                openFile();
+            }
+            // F5 to run code / preview HTML
+            if (e.key === 'F5') {
+                e.preventDefault();
+                const langConfig = languages.find(l => l.id === currentLanguage);
+                if (langConfig && langConfig.preview) {
+                    previewHTML();
+                } else {
+                    runCode();
+                }
+            }
+        });
+
+        // Console functions
+        function appendToConsole(message, type = 'normal') {
+            const output = document.getElementById('console-output');
+            const line = document.createElement('div');
+            line.className = `output-line ${type ? 'output-' + type : ''}`;
+            line.textContent = message;
+            output.appendChild(line);
+            output.scrollTop = output.scrollHeight;
+        }
+
+        function clearConsole() {
+            const output = document.getElementById('console-output');
+            output.innerHTML = '<div class="output-line output-info">Console cleared.</div>';
+        }
+
+        function handleConsoleInput(event) {
+            if (event.key === 'Enter') {
+                const input = document.getElementById('console-input');
+                const command = input.value.trim();
+                
+                if (command) {
+                    appendToConsole('> ' + command, 'info');
+                    executeCommand(command);
+                    input.value = '';
+                }
+            }
+        }
+
+        function executeCommand(command) {
+            try {
+                // Simulate Lua print function
+                const printPattern = /print\s*\(\s*['"](.+?)['"]\s*\)/;
+                const match = command.match(printPattern);
+                
+                if (match) {
+                    appendToConsole(match[1], 'normal');
+                } else if (command.startsWith('print(')) {
+                    // Try to evaluate simple expressions
+                    const expr = command.match(/print\((.+)\)/);
+                    if (expr) {
+                        try {
+                            const result = eval(expr[1]);
+                            appendToConsole(String(result), 'normal');
+                        } catch {
+                            appendToConsole('nil', 'normal');
+                        }
+                    }
+                } else {
+                    appendToConsole('Command executed (Lua simulation)', 'info');
+                }
+            } catch (error) {
+                appendToConsole('Error: ' + error.message, 'error');
+            }
+        }
+
+        function runCode() {
+            const langConfig = languages.find(l => l.id === currentLanguage);
+            
+            if (langConfig.preview) {
+                previewHTML();
+                return;
+            }
+            
+            const code = editor.getValue();
+            
+            // Extract print statements from the code based on language
+            let printPattern;
+            let foundPrint = false;
+            
+            if (currentLanguage === 'lua') {
+                printPattern = /print\s*\(\s*['"](.+?)['"]\s*\)/g;
+            } else if (currentLanguage === 'python') {
+                printPattern = /print\s*\(\s*['"](.+?)['"]\s*\)/g;
+            } else if (currentLanguage === 'javascript' || currentLanguage === 'typescript' || currentLanguage === 'coffeescript') {
+                printPattern = /console\.log\s*\(\s*['"](.+?)['"]\s*\)/g;
+            } else if (currentLanguage === 'java') {
+                printPattern = /System\.out\.println\s*\(\s*['"](.+?)['"]\s*\)/g;
+            } else if (currentLanguage === 'cpp' || currentLanguage === 'c') {
+                printPattern = /(?:std::cout|printf)\s*.*?['"](.+?)['"]/g;
+            } else if (currentLanguage === 'csharp' || currentLanguage === 'fsharp') {
+                printPattern = /Console\.WriteLine\s*\(\s*['"](.+?)['"]\s*\)/g;
+            } else if (currentLanguage === 'ruby') {
+                printPattern = /puts\s+['"](.+?)['"]/g;
+            } else if (currentLanguage === 'go') {
+                printPattern = /fmt\.Println\s*\(\s*['"](.+?)['"]\s*\)/g;
+            } else if (currentLanguage === 'rust') {
+                printPattern = /println!\s*\(\s*['"](.+?)['"]\s*\)/g;
+            } else if (currentLanguage === 'swift') {
+                printPattern = /print\s*\(\s*['"](.+?)['"]\s*\)/g;
+            } else if (currentLanguage === 'kotlin' || currentLanguage === 'scala' || currentLanguage === 'groovy') {
+                printPattern = /println\s*\(\s*['"](.+?)['"]\s*\)/g;
+            } else if (currentLanguage === 'shell' || currentLanguage === 'batch') {
+                printPattern = /echo\s+['"](.+?)['"]/g;
+            } else if (currentLanguage === 'php') {
+                printPattern = /echo\s+['"](.+?)['"]/g;
+            } else if (currentLanguage === 'perl') {
+                printPattern = /print\s+['"](.+?)['"]/g;
+            } else if (currentLanguage === 'r') {
+                printPattern = /print\s*\(\s*['"](.+?)['"]\s*\)/g;
+            } else if (currentLanguage === 'dart') {
+                printPattern = /print\s*\(\s*['"](.+?)['"]\s*\)/g;
+            } else if (currentLanguage === 'elixir') {
+                printPattern = /IO\.puts\s+['"](.+?)['"]/g;
+            } else if (currentLanguage === 'julia') {
+                printPattern = /println\s*\(\s*['"](.+?)['"]\s*\)/g;
+            } else if (currentLanguage === 'nim') {
+                printPattern = /echo\s+['"](.+?)['"]/g;
+            } else if (currentLanguage === 'pascal') {
+                printPattern = /WriteLn\s*\(\s*['"](.+?)['"]\s*\)/g;
+            } else if (currentLanguage === 'powershell') {
+                printPattern = /Write-Host\s+['"](.+?)['"]/g;
+            } else if (currentLanguage === 'haskell') {
+                printPattern = /putStrLn\s+['"](.+?)['"]/g;
+            } else if (currentLanguage === 'clojure' || currentLanguage === 'lisp' || currentLanguage === 'scheme') {
+                printPattern = /\(print(?:ln)?\s+['"](.+?)['"]\)/g;
+            } else if (currentLanguage === 'binary') {
+                // Convert binary to text for output
+                const binaryPattern = /([01]{8}(?:\s+[01]{8})*)/g;
+                let match;
+                while ((match = binaryPattern.exec(code)) !== null) {
+                    try {
+                        const text = match[1].split(/\s+/).map(bin => String.fromCharCode(parseInt(bin, 2))).join('');
+                        if (text.trim()) {
+                            appendToConsole('Binary output: ' + text, 'normal');
+                            foundPrint = true;
+                        }
+                    } catch (e) {}
+                }
+            }
+            
+            if (printPattern) {
+                let match;
+                while ((match = printPattern.exec(code)) !== null) {
+                    appendToConsole(match[1], 'normal');
+                    foundPrint = true;
+                }
+            }
+            
+            if (!foundPrint) {
+                appendToConsole(`No output (add print/console statements to see results)`, 'warn');
+            }
+        }
+
+        function previewHTML() {
+            const langConfig = languages.find(l => l.id === currentLanguage);
+            const content = editor.getValue();
+            const newWindow = window.open('about:blank', '_blank');
+            
+            if (newWindow) {
+                newWindow.document.open();
+                
+                // Handle different preview types
+                if (currentLanguage === 'html') {
+                    newWindow.document.write(content);
+                } else if (currentLanguage === 'javascript') {
+                    // Wrap JS in HTML for execution
+                    newWindow.document.write(`
+                        <!DOCTYPE html>
+                        <html>
+                        <head><title>JavaScript Preview</title></head>
+                        <body>
+                            <h3>Console Output:</h3>
+                            <pre id="output" style="background: #f5f5f5; padding: 10px; border-radius: 4px;"></pre>
+                            <script` + `>
+                                const originalLog = console.log;
+                                const output = document.getElementById('output');
+                                console.log = function(...args) {
+                                    output.textContent += args.join(' ') + '\\n';
+                                    originalLog.apply(console, args);
+                                };
+                                ${content}
+                            </script` + `>
+                        </body>
+                        </html>
+                    `);
+                } else if (currentLanguage === 'css') {
+                    // Show CSS preview with sample HTML
+                    newWindow.document.write(`
+                        <!DOCTYPE html>
+                        <html>
+                        <head>
+                            <title>CSS Preview</title>
+                            <style>${content}</style>
+                        </head>
+                        <body>
+                            <h1>CSS Preview</h1>
+                            <p>This is a sample paragraph to demonstrate your CSS.</p>
+                            <button>Sample Button</button>
+                            <div style="margin-top: 20px; padding: 20px; background: white;">
+                                <h2>Sample Content</h2>
+                                <p>Your CSS is applied to this page.</p>
+                            </div>
+                        </body>
+                        </html>
+                    `);
+                } else if (currentLanguage === 'markdown') {
+                    // Convert markdown to HTML (basic)
+                    let html = content
+                        .replace(/^# (.*$)/gim, '<h1>$1</h1>')
+                        .replace(/^## (.*$)/gim, '<h2>$1</h2>')
+                        .replace(/^### (.*$)/gim, '<h3>$1</h3>')
+                        .replace(/\*\*(.*?)\*\*/gim, '<strong>$1</strong>')
+                        .replace(/\*(.*?)\*/gim, '<em>$1</em>')
+                        .replace(/^\- (.*$)/gim, '<li>$1</li>')
+                        .replace(/\n\n/g, '</p><p>')
+                        .replace(/\n/g, '<br>');
+                    
+                    newWindow.document.write(`
+                        <!DOCTYPE html>
+                        <html>
+                        <head>
+                            <title>Markdown Preview</title>
+                            <style>
+                                body { font-family: Arial, sans-serif; padding: 20px; max-width: 800px; margin: 0 auto; line-height: 1.6; }
+                                h1, h2, h3 { color: #333; }
+                                code { background: #f4f4f4; padding: 2px 6px; border-radius: 3px; }
+                            </style>
+                        </head>
+                        <body><p>${html}</p></body>
+                        </html>
+                    `);
+                } else if (currentLanguage === 'php') {
+                    newWindow.document.write(`
+                        <!DOCTYPE html>
+                        <html>
+                        <head><title>PHP Code</title></head>
+                        <body>
+                            <h3>PHP Code (Server-side execution not available in browser)</h3>
+                            <pre style="background: #f5f5f5; padding: 10px; border-radius: 4px;">${content.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</pre>
+                            <p><em>Note: PHP requires a server to execute. This is just a code preview.</em></p>
+                        </body>
+                        </html>
+                    `);
+                } else {
+                    newWindow.document.write(content);
+                }
+                
+                newWindow.document.close();
+                showStatus(`${langConfig.name} preview opened!`);
+            } else {
+                appendToConsole('Error: Popup blocked. Please allow popups for this site.', 'error');
+            }
+        }
+    
+    </script>
+</body>
+</html>
